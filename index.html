@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Luiginho20 — projetos digitais">
+<title>Luiginho20</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='15' fill='%23151e37' stroke='%2339466f' stroke-width='2'/><g fill='none' stroke='%23dfe4ff' stroke-width='4.4'><path d='M13.2 19.3V42.5H22.8'/><path d='M28.4 26.2C28.4 22.8 30.8 21.5 32.2 21.5S36 22.8 36 25.8C36 29.5 32.5 33 28.4 42.5H38'/><rect x='43' y='21.5' width='8.4' height='21' rx='4.2'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#090e1d;--panel:#11182a;--line:#26314f;--text:#f2f3ff;--muted:#9aa4c3;--violet:#877cf4;--blue:#6c8df7}
+body{min-height:100vh;padding:0 26px 34px;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -22%,rgba(79,93,190,.23),transparent 57%),radial-gradient(ellipse at 92% 26%,rgba(105,68,185,.09),transparent 36%),linear-gradient(180deg,#0e1529 0%,#090e1d 470px)}
+.shell{width:min(1180px,100%);margin:0 auto}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(143,158,220,.12)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none}
+.brand-mark{width:33px;height:33px;display:grid;place-items:center;border:1px solid #39466f;border-radius:10px;background:#151e37;color:#dfe4ff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:-.08em}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:.035em}
+.topline{color:#858fb3;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.hero{padding:66px 0 27px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#9ba6ca;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:1px;background:#777fd0}
+h1{font-family:'Space Grotesk','DM Sans',sans-serif;font-size:clamp(44px,7vw,70px);line-height:.98;letter-spacing:-.075em;font-weight:700}
+h1 span{color:#8980ee}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 23px}
+.filter-btn{appearance:none;border:1px solid #2c385d;border-radius:999px;padding:9px 16px;background:rgba(20,29,53,.72);color:#aeb9dc;font:600 11px 'DM Sans',system-ui,sans-serif;letter-spacing:.015em;cursor:pointer;transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.filter-btn:hover{border-color:#6675ba;color:#eef0ff;transform:translateY(-1px)}
+.filter-btn[aria-pressed="true"]{border-color:#7774d9;background:linear-gradient(135deg,rgba(72,91,174,.38),rgba(111,70,172,.3));color:#fff;box-shadow:0 0 18px rgba(101,101,219,.12),inset 0 0 12px rgba(145,132,255,.06)}
+.filter-btn:focus-visible{outline:2px solid #8980ee;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.card{--c:#777;--mx:50%;--my:50%;position:relative;isolation:isolate;display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease}
+.card[hidden]{display:none}
+.card:hover{border-color:color-mix(in srgb,var(--c) 58%,#43517c);box-shadow:0 14px 34px rgba(0,0,0,.25),0 0 22px rgba(99,105,210,.06)}
+.card:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+/* Luz difusa e uma lente muito discreta que acompanha o cursor. */
+.card:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(166,164,255,.13),rgba(116,145,255,.045) 42%,transparent 72%);mix-blend-mode:screen;transition:opacity .22s ease}
+.card.is-pointing:before{opacity:1}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#18213a;border-bottom:1px solid rgba(160,174,230,.08)}
+.thumb:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 38%,rgba(0,0,0,.13))}
+.thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb svg,.card:hover .thumb img{transform:scale(1.035)}
+.thumb svg text{font-family:inherit}
+.open-mark{position:absolute;right:13px;top:13px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,15,31,.85);color:#fff;transition:background .2s,transform .2s}
+.open-mark svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .open-mark{background:var(--c);transform:translate(2px,-2px)}
+.info{display:flex;flex:1;flex-direction:column;padding:17px 18px 18px;gap:8px}
+.meta{display:flex;align-items:center;gap:7px;color:var(--c);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.meta:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 11px color-mix(in srgb,var(--c) 65%,transparent)}
+h2{font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.18;letter-spacing:-.045em;font-weight:600}
+.info p{max-width:42ch;color:var(--muted);font-size:12px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.tags span{padding:4px 8px;border:1px solid color-mix(in srgb,var(--c) 23%,#303b59);border-radius:6px;background:color-mix(in srgb,var(--c) 8%,#11182a);color:#c4cbe1;font-size:9px;font-weight:600}
+footer{display:flex;justify-content:space-between;gap:16px;margin-top:43px;padding-top:17px;border-top:1px solid rgba(143,158,220,.12);color:#7883a6;font-size:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.hero{padding-top:54px}}
+@media(max-width:560px){body{padding:0 15px 25px}.topbar{height:68px}.topline{font-size:9px}.hero{padding:43px 0 25px}.filters{gap:7px;margin-bottom:17px}.filter-btn{padding:8px 13px}.grid{grid-template-columns:1fr;gap:13px}.thumb{aspect-ratio:16/9}.info{padding:16px}.info p{font-size:12px}footer{margin-top:30px}}
+@media(hover:none),(pointer:coarse){.card:before{display:none}.card{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <nav class="topbar" aria-label="Identificação">
+    <a class="brand" href="#inicio" aria-label="Luiginho20">
+      <span class="brand-mark">L20</span>
+      <span class="brand-name">LUIGINHO20</span>
+    </a>
+    <span class="topline">WEB / LAB</span>
+  </nav>
+  <header class="hero" id="inicio">
+    <div class="eyebrow">Projetos</div>
+    <h1>Luiginho<span>20.</span></h1>
+  </header>
+  <nav class="filters" aria-label="Filtrar projetos">
+    <button class="filter-btn" type="button" data-filter="ferramentas" aria-pressed="false">Ferramentas</button>
+    <button class="filter-btn" type="button" data-filter="jogos" aria-pressed="false">Jogos</button>
+    <button class="filter-btn" type="button" data-filter="estudos" aria-pressed="false">Estudos</button>
+  </nav>
+  <section class="grid" id="grid" aria-label="Projetos"></section>
+  <footer><span>© <span id="year"></span> Luiginho20</span><span>luiginho20.github.io</span></footer>
+</main>
+<script>
+/* ============================================================
+   COMO ADICIONAR UM NOVO SITE
+   Copie um bloco { ... } da lista abaixo, cole no final e edite:
+   - titulo, desc, url  (obrigatórios)
+   - tags:   etiquetas pequenas do card
+   - cor:    cor do botão e do destaque do card (use um tom escuro)
+   - art:    ilustração pronta: 'calc', 'fuvest', 'jogo', 'videopdf', 'removedor' ou 'conversor'
+             (sem 'art', o card usa a inicial do título)
+   - imagem: caminho de um print do site, ex.: 'img/meusite.png'
+             (se existir, substitui a ilustração)
+
+   REGRA PARA AS IMAGENS (ILUSTRAÇÕES) DOS CARDS
+   - Faça cada imagem na mesma cor do site que ela representa, ou numa cor
+     bem semelhante (fundo, destaque e elementos do próprio site).
+   - Confira se a cor escolhida se mistura com o fundo do card (#11182a) ou
+     da página (#090e1d). Se misturar e a imagem perder o contorno, troque
+     por uma cor parecida que não se misture (mais clara ou mais saturada).
+   - Centralize os elementos na área de 320 x 200, deixe livre o canto
+     superior direito (onde fica o botão ↗) e desenhe setas em SVG com a
+     ponta alinhada ao traço, nunca como caracteres de texto.
+   ============================================================ */
+const SITES = [
+  {
+    titulo: 'Calculadora',
+    desc: 'Calculadora científica com histórico e funções f(x). Funciona bem no celular.',
+    url: 'https://luiginho20.github.io/calculadora/',
+    tags: ['Ferramenta', 'Matemática'],
+    cor: '#c2571a',
+    art: 'calc'
+  },
+  {
+    titulo: 'Nota FUVEST 2027',
+    desc: 'Simule sua nota final na escala de 1000 com as regras do Guia de Provas.',
+    url: 'https://luiginho20.github.io/fuvest/',
+    tags: ['Estudos', 'Simulador'],
+    cor: '#1f55c4',
+    art: 'fuvest'
+  },
+  {
+    titulo: 'Speedanglo',
+    desc: 'Jogo de contas rápidas com níveis, modo de 60 segundos e ranking global.',
+    url: 'https://luiginho20.github.io/jogo/',
+    tags: ['Jogo', 'Matemática'],
+    cor: '#7a3ff2',
+    art: 'jogo',
+    imagem: 'img/speedanglo.jpg'
+  },
+  {
+    titulo: 'Vídeo para PDF',
+    desc: 'Transforma um vídeo em PDF, criando uma página cada vez que o slide muda. Tudo roda no seu aparelho.',
+    url: 'https://luiginho20.github.io/videotopdf/',
+    tags: ['Ferramenta', 'PDF'],
+    cor: '#c23b3b',
+    art: 'videopdf'
+  },
+  {
+    titulo: 'Removedor de Fundo',
+    desc: 'Solte uma imagem e remova o fundo em segundos, direto no navegador.',
+    url: 'https://luiginho20.github.io/removedor/',
+    tags: ['Ferramenta', 'Imagem'],
+    cor: '#0f7a6b',
+    art: 'removedor'
+  },
+  {
+    titulo: 'Conversor de Arquivos',
+    desc: 'Converta imagens, PDFs, planilhas, textos e áudios, sem enviar nada para servidores.',
+    url: 'https://luiginho20.github.io/conversor/',
+    tags: ['Ferramenta', 'Arquivos'],
+    cor: '#4f46e5',
+    art: 'conversor'
+  }
+];
+
+/* ---------- Ilustrações (baseadas no visual de cada site) ---------- */
+const SVG = (inner) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+
+const ART = {
+  calc() {
+    const L = ['7','8','9','÷','4','5','6','×','1','2','3','−'];
+    let k = '';
+    L.forEach((t, i) => {
+      const x = 36 + (i % 4) * 64, y = 88 + Math.floor(i / 4) * 36, o = i % 4 === 3;
+      k += `<rect x="${x}" y="${y}" width="56" height="28" rx="8" fill="${o ? '#e8833a' : '#3a3a37'}"/>` +
+           `<text x="${x + 28}" y="${y + 19}" text-anchor="middle" font-size="15" font-weight="700" fill="${o ? '#fff' : '#ecebe6'}">${t}</text>`;
+    });
+    return SVG(`<rect width="320" height="200" fill="#262624"/>
+      <rect x="36" y="14" width="248" height="62" rx="12" fill="#1a1a19"/>
+      <text x="50" y="34" font-size="12" font-weight="700" fill="#e8833a">f(x)</text>
+      <text x="50" y="66" font-size="11" font-weight="700" fill="#8d8b84">DEG</text>
+      <text x="270" y="34" text-anchor="end" font-size="12" fill="#8d8b84">6 × 7</text>
+      <text x="270" y="66" text-anchor="end" font-size="34" font-weight="800" fill="#f4f3ee">42</text>${k}`);
+  },
+  fuvest() {
+    const rows = [['1ª fase', 144, '#ffd23f'], ['2ª fase · dia 1', 123, '#7fb2ff'], ['2ª fase · dia 2', 158, '#ffffff']];
+    let b = '';
+    rows.forEach(([n, w, c], i) => {
+      const y = 122 + i * 24;
+      b += `<text x="24" y="${y + 8}" font-size="11" fill="#dbe4fa">${n}</text>` +
+           `<rect x="120" y="${y}" width="176" height="8" rx="4" fill="#254a94"/>` +
+           `<rect x="120" y="${y}" width="${w}" height="8" rx="4" fill="${c}"/>`;
+    });
+    return SVG(`<rect width="320" height="200" fill="#14306b"/>
+      <text x="24" y="30" font-size="13" font-weight="700" fill="#b8c7ea">FUVEST 2027</text>
+      <text x="24" y="86" font-size="60" font-weight="800" fill="#ffd23f">812</text>
+      <text x="24" y="104" font-size="11" fill="#b8c7ea">nota final · escala de 1000</text>${b}`);
+  },
+  jogo() {
+    const o = [['27', 1], ['17', 0], ['29', 0]];
+    let p = '';
+    o.forEach(([t, s], i) => {
+      const x = 44 + i * 80;
+      p += s ? `<rect x="${x}" y="142" width="72" height="36" rx="18" fill="#5ef2ff"/>`
+             : `<rect x="${x}" y="142" width="72" height="36" rx="18" fill="none" stroke="#8b6cff" stroke-width="2"/>`;
+      p += `<text x="${x + 36}" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="${s ? '#0d0820' : '#fff'}">${t}</text>`;
+    });
+    return SVG(`<defs><linearGradient id="gj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26124f"/><stop offset="1" stop-color="#0d0820"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#gj)"/>
+      <rect x="20" y="16" width="64" height="22" rx="11" fill="#fff" fill-opacity=".1"/>
+      <text x="52" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">LVL 7</text>
+      <rect x="92" y="16" width="74" height="22" rx="11" fill="#fff" fill-opacity=".1"/>
+      <text x="129" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd23f">340 pts</text>
+      <text x="160" y="92" text-anchor="middle" font-size="38" font-weight="800" fill="#5ef2ff">12 + 15 = <tspan fill="#ff4fa3">?</tspan></text>
+      <rect x="44" y="108" width="232" height="6" rx="3" fill="#fff" fill-opacity=".14"/>
+      <rect x="44" y="108" width="150" height="6" rx="3" fill="#ff4fa3"/>${p}`);
+  },
+  videopdf() {
+    return SVG(`<rect width="320" height="200" fill="#2a1717"/>
+      <g transform="translate(-12 0)"><rect x="24" y="52" width="136" height="92" rx="8" fill="#3d2424" stroke="#5a3636" stroke-width="2"/>
+      <polygon points="80,84 80,112 104,98" fill="#fff" fill-opacity=".85"/>
+      <rect x="118" y="58" width="36" height="18" rx="3" fill="none" stroke="#ff9f1c" stroke-width="2"/>
+      <text x="136" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#ff9f1c">12</text>
+      <path d="M170 98h28m-8-8 8 8-8 8" fill="none" stroke="#f4dede" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="244" y="38" width="76" height="100" rx="6" fill="#d9c9c9"/>
+      <rect x="232" y="46" width="76" height="100" rx="6" fill="#eadede"/>
+      <rect x="220" y="54" width="76" height="104" rx="6" fill="#fff"/>
+      <rect x="230" y="64" width="56" height="34" rx="4" fill="#c23b3b"/>
+      <rect x="230" y="108" width="56" height="5" rx="2.5" fill="#ccc"/>
+      <rect x="230" y="119" width="40" height="5" rx="2.5" fill="#ccc"/>
+      <text x="230" y="146" font-size="12" font-weight="800" fill="#c23b3b">PDF</text></g>`);
+  },
+  removedor(s) {
+    const c = s.cor || '#0f7a6b';
+    return SVG(`<defs><pattern id="rq" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${c}"/><rect width="20" height="20" fill="#fff" fill-opacity=".14"/><rect x="20" y="20" width="20" height="20" fill="#fff" fill-opacity=".14"/></pattern></defs>
+      <rect width="320" height="200" fill="url(#rq)"/>
+      <g shape-rendering="geometricPrecision" fill="#fff">
+        <circle cx="160" cy="82" r="34"/>
+        <path d="M84 200C84 158 118 132 160 132S236 158 236 200Z"/>
+      </g>`);
+  },
+  conversor() {
+    /* Cores do site: fundo #f7f7f5, cartões brancos, destaque índigo #4f46e5 */
+    const pill = (x, y, t, on) => `<rect x="${x}" y="${y}" width="64" height="28" rx="14" fill="${on ? '#eef2ff' : '#fff'}" stroke="${on ? '#4f46e5' : '#d9d7d2'}" stroke-width="1.5"/><text x="${x + 32}" y="${y + 19}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#4f46e5' : '#18181b'}">${t}</text>`;
+    const arc = `<path d="M143.1 93.8A18 18 0 0 1 176.9 93.8" fill="none" stroke="#fff" stroke-width="4"/><path d="M7 0L-1-5.2V5.2Z" fill="#fff" transform="translate(176.9 93.8) rotate(70)"/>`;
+    return SVG(`<rect width="320" height="200" fill="#f7f7f5"/>
+      ${pill(28, 46, 'PNG', 1)}${pill(228, 46, 'PDF')}${pill(28, 126, 'MP3')}${pill(228, 126, 'XLSX', 1)}
+      <g shape-rendering="geometricPrecision"><circle cx="160" cy="100" r="42" fill="#4f46e5"/>${arc}<g transform="rotate(180 160 100)">${arc}</g></g>`);
+  },
+  mono(s) {
+    const l = ((s.titulo || '?').trim()[0] || '?').toUpperCase();
+    return SVG(`<rect width="320" height="200" fill="${s.cor || '#4a5bd4'}"/>
+      <circle cx="270" cy="30" r="90" fill="#fff" fill-opacity=".1"/>
+      <circle cx="40" cy="190" r="70" fill="#000" fill-opacity=".12"/>
+      <text x="160" y="128" text-anchor="middle" font-size="96" font-weight="800" fill="#fff">${l}</text>`);
+  }
+};
+
+
+/* Cartões com as artes originais de cada projeto */
+const grid = document.getElementById('grid');
+const cards = [];
+SITES.forEach((s) => {
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = s.url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.style.setProperty('--c', s.cor || '#777');
+  a.setAttribute('aria-label', `Abrir ${s.titulo} em uma nova aba`);
+  a.dataset.categories = (s.tags || []).join(' ').toLowerCase();
+  a.innerHTML = `
+    <div class="thumb">
+      ${(ART[s.art] || ART.mono)(s)}
+      <span class="open-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+    <div class="info">
+      <div class="meta">${(s.tags || ['Projeto'])[0]}</div>
+      <h2>${s.titulo}</h2>
+      <p>${s.desc}</p>
+      <div class="tags">${(s.tags || []).slice(1).map(t => `<span>${t}</span>`).join('')}</div>
+    </div>`;
+  const thumb = a.querySelector('.thumb');
+  if (s.imagem) {
+    const img = new Image();
+    img.alt = `Prévia de ${s.titulo}`;
+    img.loading = 'lazy';
+    img.onload = () => thumb.replaceChildren(img, a.querySelector('.open-mark'));
+    img.src = s.imagem;
+  }
+  grid.appendChild(a);
+  cards.push(a);
+});
+
+/* Filtros: sem seleção, todos os projetos ficam visíveis. */
+const filterButtons = [...document.querySelectorAll('.filter-btn')];
+const categoryMatches = {
+  ferramentas: /ferramenta/i,
+  jogos: /jogo/i,
+  estudos: /estudo/i
+};
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const chosen = button.dataset.filter;
+    const alreadyActive = button.getAttribute('aria-pressed') === 'true';
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button && !alreadyActive)));
+    const activeFilter = alreadyActive ? null : chosen;
+    cards.forEach((card) => {
+      card.hidden = Boolean(activeFilter && !categoryMatches[activeFilter].test(card.dataset.categories));
+    });
+  });
+});
+
+/* Brilho suave na posição do ponteiro e leve elevação (sem blur nem inclinação). */
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (finePointer && !reduceMotion) {
+  cards.forEach((card) => {
+    let frame = 0;
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const nx = x / rect.width;
+      const ny = y / rect.height;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        card.style.setProperty('--mx', `${(nx * 100).toFixed(2)}%`);
+        card.style.setProperty('--my', `${(ny * 100).toFixed(2)}%`);
+        card.style.transform = 'translateY(-3px)';
+        card.classList.add('is-pointing');
+        frame = 0;
+      });
+    });
+    const resetPointer = () => {
+      if (frame) cancelAnimationFrame(frame);
+      card.classList.remove('is-pointing');
+      card.style.transform = '';
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '50%');
+      frame = 0;
+    };
+    card.addEventListener('pointerleave', resetPointer);
+    card.addEventListener('pointercancel', resetPointer);
+  });
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
